@@ -1,9 +1,9 @@
-[![Build Status](https://github.com/orium/archery/workflows/CI/badge.svg)](https://github.com/orium/archery/actions?query=workflow%3ACI)
+[![Build Status](https://github.com/orium/archery/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/orium/archery/actions/workflows/ci.yml?query=branch%3Amain)
 [![Code Coverage](https://codecov.io/gh/orium/archery/branch/main/graph/badge.svg)](https://codecov.io/gh/orium/archery)
 [![Dependency status](https://deps.rs/repo/github/orium/archery/status.svg)](https://deps.rs/repo/github/orium/archery)
 [![crates.io](https://img.shields.io/crates/v/archery.svg)](https://crates.io/crates/archery)
 [![Downloads](https://img.shields.io/crates/d/archery.svg)](https://crates.io/crates/archery)
-[![Github stars](https://img.shields.io/github/stars/orium/archery.svg?logo=github)](https://github.com/orium/archery/stargazers)
+[![Github stars](https://img.shields.io/github/stars/orium/archery?style=flat&logo=github)](https://github.com/orium/archery/stargazers)
 [![Documentation](https://docs.rs/archery/badge.svg)](https://docs.rs/archery/)
 [![License](https://img.shields.io/crates/l/archery.svg)](./LICENSE.md)
 <img src="https://raw.githubusercontent.com/orium/archery/main/images/archery.svg?sanitize=true" width="240" align="right">
@@ -42,7 +42,7 @@ archery = "<version>"
 
 `archery` defines a [`SharedPointer`](https://docs.rs/archery/latest/archery/shared_pointer/struct.SharedPointer.html)
 that receives the [kind of pointer](https://docs.rs/archery/latest/archery/shared_pointer/kind/trait.SharedPointerKind.html)
-as a type parameter.  This gives you a convenient and ergonomic way to abstract the pointer
+as a type parameter. This gives you a convenient and ergonomic way to abstract the pointer
 type away.
 
 ### Example
@@ -90,8 +90,8 @@ kind in [`SharedPointer`](https://docs.rs/archery/latest/archery/shared_pointer/
 
 ### Serialization
 
-We support serialization through [serde](https://crates.io/crates/serde).  To use it
-enable the `serde` feature.  To do so change the archery dependency in your `Cargo.toml` to
+We support serialization through [serde](https://crates.io/crates/serde). To use it
+enable the `serde` feature. To do so change the archery dependency in your `Cargo.toml` to
 
 ```toml
 [dependencies]
@@ -100,13 +100,13 @@ archery = { version = "<version>", features = ["serde"] }
 ## Limitations
 
 Currently it is not possible to have unsized types inside a
-[`SharedPointer`](https://docs.rs/archery/latest/archery/shared_pointer/struct.SharedPointer.html).  As a workaround you can put the
+[`SharedPointer`](https://docs.rs/archery/latest/archery/shared_pointer/struct.SharedPointer.html). As a workaround you can put the
 unsized type inside a [`Box`](https://doc.rust-lang.org/stable/alloc/boxed/struct.Box.html).
 
 ## Alternative approaches
 
 An alternative to the approach taken by `archery` is to use traits with associated types to encode
-type-level functions.  This has been suggested
+type-level functions. This has been suggested
 [multiple](https://github.com/orium/rpds/issues/7#issuecomment-362635901)
 [times](https://joshlf.com/post/2018/10/18/rust-higher-kinded-types-already/#comment-4160863400),
 but offers ugly ergonomics (see

@@ -10,10 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-rust-version = "1.66.0"
+edition = "2024"
+rust-version = "1.85.0"
 name = "archery"
-version = "1.2.1"
+version = "1.2.3"
 authors = ["Diogo Sousa <diogogsousa@gmail.com>"]
 build = false
 include = [
@@ -23,6 +23,7 @@ include = [
     "/README.md",
     "/release-notes.md",
 ]
+autolib = false
 autobins = false
 autoexamples = false
 autotests = false
@@ -42,7 +43,7 @@ categories = [
     "memory-management",
     "rust-patterns",
 ]
-license = "MPL-2.0"
+license = "MIT"
 repository = "https://github.com/orium/archery"
 
 [package.metadata.docs.rs]
@@ -51,43 +52,42 @@ features = [
     "serde",
 ]
 
+[badges.codecov]
+branch = "main"
+repository = "orium/archery"
+service = "github"
+
+[features]
+serde = ["dep:serde"]
+triomphe = ["dep:triomphe"]
+
 [lib]
 name = "archery"
 path = "src/lib.rs"
 bench = false
 
 [dependencies.serde]
-version = "1.0.204"
+version = "1.0.229"
 optional = true
 default-features = false
 
 [dependencies.triomphe]
-version = "0.1.13"
+version = "0.1.16"
 optional = true
 default-features = false
 
-[dev-dependencies.bincode]
-version = "1.3.3"
-
 [dev-dependencies.criterion]
-version = "0.5.1"
+version = "0.8.2"
 features = ["html_reports"]
 
 [dev-dependencies.pretty_assertions]
-version = "1.4.0"
+version = "1.4.1"
+
+[dev-dependencies.serde_json]
+version = "1.0.150"
 
 [dev-dependencies.static_assertions]
 version = "1.1.0"
-
-[features]
-fatal-warnings = []
-serde = ["dep:serde"]
-triomphe = ["dep:triomphe"]
-
-[badges.codecov]
-branch = "main"
-repository = "orium/archery"
-service = "github"
 
 [lints.clippy]
 explicit-deref-methods = "allow"
