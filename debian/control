@@ -16,7 +16,7 @@ Vcs-Browser: https://salsa.debian.org/rust-team/debcargo-conf/tree/master/src/ar
 Homepage: https://github.com/orium/archery
 X-Cargo-Crate: archery
 Rules-Requires-Root: no
-XS-Pexip-Upstream: http://deb.debian.org/debian/ trixie
+XS-Pexip-Upstream: http://deb.debian.org/debian/ forky
 
 Package: librust-archery-dev
 Architecture: any
