@@ -1,8 +1,3 @@
-/* This Source Code Form is subject to the terms of the Mozilla Public
- * License, v. 2.0. If a copy of the MPL was not distributed with this
- * file, You can obtain one at http://mozilla.org/MPL/2.0/.
- */
-
 use super::*;
 use pretty_assertions::assert_eq;
 use static_assertions::assert_impl_all;
@@ -189,5 +184,42 @@ fn test_debug() {
 
     unsafe {
         ptr.drop::<i32>();
+    }
+}
+
+#[test]
+fn test_make_mut_panic_safety() {
+    use std::panic::AssertUnwindSafe;
+    use std::panic::catch_unwind;
+
+    struct PanicOnClone(#[allow(dead_code)] u32);
+
+    impl Clone for PanicOnClone {
+        fn clone(&self) -> Self {
+            panic!("intentional panic in T::clone");
+        }
+    }
+
+    let mut ptr = PointerKind::new::<PanicOnClone>(PanicOnClone(42));
+
+    unsafe {
+        let mut ptr_clone = ptr.clone::<PanicOnClone>();
+
+        assert_eq!(ptr.strong_count::<PanicOnClone>(), 2);
+
+        // Trigger `make_mut` on a shared handle so it must clone via `T::clone` (which panics).
+        let result = catch_unwind(AssertUnwindSafe(|| {
+            ptr_clone.make_mut::<PanicOnClone>();
+        }));
+
+        assert!(result.is_err(), "make_mut should have unwound");
+
+        // A panic in `T::clone` must not desync the strong count: both handles must still own
+        // their strong reference.
+        assert_eq!(ptr.strong_count::<PanicOnClone>(), 2);
+        assert_eq!(ptr_clone.strong_count::<PanicOnClone>(), 2);
+
+        ptr.drop::<PanicOnClone>();
+        ptr_clone.drop::<PanicOnClone>();
     }
 }

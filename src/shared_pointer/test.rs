@@ -1,8 +1,3 @@
-/* This Source Code Form is subject to the terms of the Mozilla Public
- * License, v. 2.0. If a copy of the MPL was not distributed with this
- * file, You can obtain one at http://mozilla.org/MPL/2.0/.
- */
-
 #![allow(clippy::eq_op)]
 
 use super::*;
@@ -226,6 +221,7 @@ fn test_hash_pointer_kind_consistent() {
 }
 
 #[allow(clippy::nonminimal_bool)]
+#[allow(clippy::manual_assert_eq)]
 #[test]
 fn test_eq() {
     let ptr_22: SharedPointer<_, RcK> = SharedPointer::new(22);
@@ -327,7 +323,7 @@ fn test_debug() {
 fn test_fmt_pointer() {
     let ptr: SharedPointer<_, RcK> = SharedPointer::new(314);
 
-    assert_eq!(format!("{ptr:p}"), format!("{:p}", ptr.deref() as *const i32));
+    assert_eq!(format!("{ptr:p}"), format!("{:p}", ptr::from_ref::<i32>(ptr.deref())));
 }
 
 #[test]
@@ -340,10 +336,10 @@ fn test_display() {
 #[cfg(feature = "serde")]
 #[test]
 fn test_serde() {
-    use bincode::{deserialize, serialize};
     let ptr: SharedPointer<_, RcK> = SharedPointer::new("hello");
-    let encoded = serialize(&ptr).unwrap();
-    let decoded: SharedPointer<_, RcK> = deserialize(&encoded).unwrap();
+
+    let encoded = serde_json::to_string(&ptr).unwrap();
+    let decoded: SharedPointer<_, RcK> = serde_json::from_str(&encoded).unwrap();
 
     pretty_assertions::assert_eq!(ptr, decoded);
 }
